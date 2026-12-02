@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Sur Wake Up · Acceso a LIDOM</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 12%,#16476e 0%,#0c253f 49%,#061525 100%);color:#fff}
+main{width:min(630px,calc(100% - 34px));padding:34px 26px;text-align:center;border:1px solid #496984;border-radius:24px;background:rgba(9,27,46,.88);box-shadow:0 16px 55px #0007}
+.logo{display:block;margin:0 auto 17px;width:74px;height:74px;object-fit:contain;background:#ffffff;border-radius:16px;padding:6px}
+.brand{font-size:12px;letter-spacing:.18em;color:#afdafa;font-weight:800;margin:4px 0 18px}
+h1{font-size:clamp(3.5rem,13vw,6.2rem);line-height:1;margin:8px 0 10px;letter-spacing:.08em}
+.subtitle{font-size:15px;color:#f1c97a;font-weight:750;text-transform:uppercase;letter-spacing:.08em;margin:0 0 14px}
+.destination{font-size:clamp(19px,5vw,26px);font-weight:800;margin:14px 0 8px}
+.info{color:#c2d7e6;font-size:14px;line-height:1.7;max-width:480px;margin:8px auto}
+.meter{height:4px;width:100%;max-width:310px;margin:25px auto 19px;border-radius:999px;background:#375b77;overflow:hidden}
+.meter span{display:block;height:100%;width:0%;background:linear-gradient(90deg,#67bfec,#edc36e);animation:progress 1.6s linear forwards}
+@keyframes progress{to{width:100%}}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+a{color:#ecf6ff;text-decoration:none;padding:11px 18px;border:1px solid #6d9cc0;border-radius:999px;background:#17466b;font-weight:700}
+a:hover,a:focus-visible{background:#28648f;outline:2px solid #f3cf83;outline-offset:2px}
+.note{margin:22px 0 0;color:#93b2cb;font-size:12px}
+@media(prefers-reduced-motion:reduce){.meter span{animation:none;width:100%}}
+</style>
+</head>
+<body>
+<main>
+<img class="logo" src="logo-sur-wake-up.png" alt="Logo Sur Wake Up">
+<p class="brand">SUR WAKE UP BASEBALL ANALYTICS</p>
+<h1>LIDOM</h1>
+<p class="subtitle">Béisbol profesional dominicano</p>
+<p class="destination" id="destino">Acceso a información oficial</p>
+<p class="info">Sur Wake Up organiza este acceso para facilitar tu consulta. La información del enlace pertenece a su fuente oficial externa: LIDOM o DIGIMETRICS.</p>
+<div class="meter" aria-hidden="true"><span></span></div>
+<p class="info" id="mensaje" role="status">Abriendo el sitio oficial…</p>
+<div class="actions"><a id="continuar" href="https://www.lidom.com/" rel="noopener noreferrer">Abrir ahora ↗</a><a href="index.html">Volver a Sur Wake Up</a></div>
+<p class="note">Acceso independiente. Esta pantalla no indica patrocinio, alianza ni respaldo oficial de LIDOM.</p>
+</main>
+<script>
+(function(){
+  'use strict';
+  const pages={
+    calendario:{title:'Calendario oficial',url:'https://www.lidom.com/estadisticas/calendario/'},
+    resultados:{title:'Resultados oficiales',url:'https://www.lidom.com/estadisticas/resultados/'},
+    estadisticas:{title:'Estadísticas DIGIMETRICS',url:'https://estadisticas.lidom.com/'}
+  };
+  const key=new URLSearchParams(window.location.search).get('dest');
+  const item=Object.prototype.hasOwnProperty.call(pages,key)?pages[key]:null;
+  const label=document.getElementById('destino');
+  const button=document.getElementById('continuar');
+  const message=document.getElementById('mensaje');
+  if(!item){label.textContent='Acceso no reconocido';button.href='index.html';button.textContent='Volver a Sur Wake Up';message.textContent='Elige una de las tres tarjetas desde el portal.';return;}
+  label.textContent=item.title;
+  button.href=item.url;
+  window.setTimeout(function(){window.location.replace(item.url);},1600);
+})();
+</script>
+</body>
+</html>
